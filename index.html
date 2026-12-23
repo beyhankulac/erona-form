@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erona Enerji | Talep ve Şikayet Formu</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body {
+      background-color: #f1f5f8;
+      background-image: radial-gradient(circle at top right, #e3f2eb 0%, #f1f5f8 45%, #e6eff7 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      color: #16243d;
+    }
+    .form-kutusu {
+      background: #ffffff;
+      padding: 28px 25px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(22, 36, 61, 0.08);
+      width: 100%;
+      max-width: 440px;
+      border-top: 5px solid #4eb848;
+    }
+    .marka-alani {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .marka-adi {
+      font-size: 25px;
+      font-weight: 800;
+      color: #1982c4;
+      letter-spacing: -0.5px;
+    }
+    h2 {
+      margin: 0 0 6px 0;
+      color: #16243d;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 800;
+    }
+    p {
+      color: #4eb848;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 20px 0;
+    }
+    input[type="text"], input[type="tel"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 15px;
+      border: 1px solid #d5dfe8;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #16243d;
+      background-color: #fbfcfd;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="text"]:focus, input[type="tel"]:focus, textarea:focus {
+      outline: none;
+      border-color: #1982c4;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(25, 130, 196, 0.12);
+    }
+    textarea { height: 110px; resize: vertical; }
+    .kutu-alani {
+      margin-bottom: 16px;
+      background-color: #f7fafc;
+      padding: 12px 14px;
+      border: 1px solid #e1e8ef;
+      border-radius: 10px;
+    }
+    .alan-baslik {
+      display: block;
+      font-weight: 700;
+      color: #16243d;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .konu-secenekler {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .konu-etiket {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      color: #16243d;
+    }
+    .konu-etiket input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: #4eb848;
+    }
+    .dosya-satir {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    input[type="file"] {
+      width: 100%;
+      font-size: 14px;
+      color: #4a5568;
+    }
+    .dosya-ekle-btn {
+      background-color: #edf2f7;
+      color: #16243d;
+      border: 1px solid #cbd5e0;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .dosya-ekle-btn:hover { background-color: #e2e8f0; }
+    .dosya-sil-btn {
+      background: #fed7d7;
+      color: #9b2c2c;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .dosya-not {
+      display: block;
+      font-size: 12px;
+      color: #718096;
+      margin-top: 6px;
+    }
+    .kvkk-alani {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: #4a5568;
+      line-height: 1.4;
+    }
+    .kvkk-alani input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      cursor: pointer;
+      accent-color: #4eb848;
+      flex-shrink: 0;
+    }
+    .kvkk-link {
+      color: #1982c4;
+      text-decoration: underline;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .modal-arka {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(22, 36, 61, 0.6);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+    .modal-icerik {
+      background: #fff;
+      padding: 22px;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    }
+    .modal-icerik h3 { margin-top: 0; font-size: 18px; color: #16243d; }
+    .modal-icerik p { text-align: left; font-size: 13px; color: #4a5568; font-weight: normal; line-height: 1.5; margin-bottom: 12px; }
+    .modal-kapat {
+      width: 100%;
+      background: #16243d;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      margin-top: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .modal-kapat:hover { background: #23385c; }
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, #52b748 0%, #1982c4 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(25, 130, 196, 0.25);
+      transition: opacity 0.2s;
+    }
+    button[type="submit"]:hover { opacity: 0.92; }
+    button[type="submit"]:disabled { opacity: 0.6; cursor: not-allowed; }
+    #sonuc-mesaji {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: bold;
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-kutusu">
+    <div class="marka-alani">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <path d="M6 6H20L14 14H6V6Z" fill="#4eb848"/>
+        <path d="M16 14H26L20 22H10L16 14Z" fill="#1982c4"/>
+        <path d="M6 22H18L13 28H6V22Z" fill="#4eb848"/>
+      </svg>
+      <span class="marka-adi">Erona</span>
+    </div>
+
+    <h2>ŞİKAYET VE TALEP FORMU</h2>
+    <p>Görüşleriniz bizim için değerlidir.</p>
+    
+    <form name="iletisim-formu" method="POST" data-netlify="true" enctype="multipart/form-data" id="iletisim-formu">
+      <input type="hidden" name="form-name" value="iletisim-formu">
+      <input type="hidden" name="subject" id="mail-basligi" value="Yeni Form Bildirimi">
+
+      <div class="kutu-alani">
+        <label class="alan-baslik">Konu</label>
+        <div class="konu-secenekler">
+          <label class="konu-etiket">
+            <input type="radio" name="konu" value="Şikayet" required>
+            <span>Şikayet</span>
+          </label>
+
+          <label class="konu-etiket">
+            <input type="radio" name="konu" value="Talep">
+            <span>Talep</span>
+          </label>
+
+          <label class="konu-etiket">
+            <input type="radio" name="konu" value="Öneri">
+            <span>Öneri</span>
+          </label>
+        </div>
+      </div>
+      
+      <input type="text" name="ad_soyad" placeholder="Adınız Soyadınız (İsteğe bağlı)">
+      <textarea name="talep_metni" placeholder="Şikayet, talep veya önerinizi buraya yazın..." required></textarea>
+      <input type="tel" name="cep_telefonu" placeholder="Cep Telefonu (İsteğe Bağlı)">
+
+      <div class="kutu-alani">
+        <label class="alan-baslik">Belge, Fotoğraf veya Video Ekle (İsteğe bağlı)</label>
+        <div id="dosya-listesi">
+          <div class="dosya-satir">
+            <input type="file" name="ek_dosya_1" accept=".pdf,image/png,image/jpeg,image/webp,video/mp4,video/quicktime,video/*">
+          </div>
+        </div>
+        <button type="button" class="dosya-ekle-btn" id="yeni-dosya-ekle">＋ Başka Dosya Ekle</button>
+        <span class="dosya-not">Desteklenen formatlar: PDF, PNG, JPG, MP4 vb. (İstediğiniz kadar ekleyebilirsiniz)</span>
+      </div>
+
+      <div style="display:none;">
+        <input type="file" name="ek_dosya_2">
+        <input type="file" name="ek_dosya_3">
+        <input type="file" name="ek_dosya_4">
+        <input type="file" name="ek_dosya_5">
+        <input type="file" name="ek_dosya_6">
+        <input type="file" name="ek_dosya_7">
+        <input type="file" name="ek_dosya_8">
+        <input type="file" name="ek_dosya_9">
+        <input type="file" name="ek_dosya_10">
+      </div>
+
+      <div class="kvkk-alani">
+        <input type="checkbox" id="kvkk-onay" name="kvkk_onayi" value="Onaylandı" required>
+        <span>
+          <a href="#" id="kvkk-link" class="kvkk-link">KVKK Aydınlatma Metni'ni</a>
+          <label for="kvkk-onay" style="cursor: pointer;"> okudum, kişisel verilerimin talebimin değerlendirilmesi amacıyla işlenmesini kabul ediyorum.</label>
+        </span>
+      </div>
+
+      <button type="submit" id="gonder-butonu">Gönder</button>
+      <div id="sonuc-mesaji"></div>
+    </form>
+  </div>
+
+  <!-- KVKK Açılır Pencere (Modal) -->
+  <div class="modal-arka" id="kvkk-modal">
+    <div class="modal-icerik">
+      <h3>KVKK Aydınlatma Metni</h3>
+      <p><strong>Veri Sorumlusu:</strong> Erona Enerji</p>
+      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, bu form aracılığıyla paylaştığınız ad-soyad, telefon numarası, talep/şikayet içeriği ve eklediğiniz dosyalara ait kişisel verileriniz; yalnızca ilettiğiniz talep, öneri veya şikayetin incelenmesi, sonuçlandırılması ve tarafınıza geri dönüş sağlanması amacıyla işlenmektedir.</p>
+      <p>Kişisel verileriniz yasal zorunluluklar dışında üçüncü kişilerle paylaşılmamakta olup, KVKK'nın 11. maddesi kapsamındaki haklarınıza ilişkin taleplerinizi tarafımıza iletebilirsiniz.</p>
+      <button type="button" class="modal-kapat" id="kvkk-kapat">Okudum, Kapat</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('iletisim-formu');
+    const sonucMesaji = document.getElementById('sonuc-mesaji');
+    const gonderButonu = document.getElementById('gonder-butonu');
+    const konuSecenekleri = document.querySelectorAll('input[name="konu"]');
+    const mailBasligi = document.getElementById('mail-basligi');
+
+    // KVKK Açılır Pencere Kontrolü
+    const kvkkLink = document.getElementById('kvkk-link');
+    const kvkkModal = document.getElementById('kvkk-modal');
+    const kvkkKapatBtn = document.getElementById('kvkk-kapat');
+    const kvkkOnay = document.getElementById('kvkk-onay');
+
+    kvkkLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      kvkkModal.style.display = 'flex';
+    });
+
+    kvkkKapatBtn.addEventListener('click', function() {
+      kvkkModal.style.display = 'none';
+      kvkkOnay.checked = true;
+    });
+
+    kvkkModal.addEventListener('click', function(e) {
+      if (e.target === kvkkModal) {
+        kvkkModal.style.display = 'none';
+      }
+    });
+
+    // Çoklu Dosya Ekleme
+    const dosyaListesi = document.getElementById('dosya-listesi');
+    const yeniDosyaBtn = document.getElementById('yeni-dosya-ekle');
+    let dosyaSayaci = 1;
+
+    yeniDosyaBtn.addEventListener('click', function() {
+      if (dosyaSayaci >= 10) {
+        alert("En fazla 10 adet dosya ekleyebilirsiniz.");
+        return;
+      }
+      dosyaSayaci++;
+      const satir = document.createElement('div');
+      satir.className = 'dosya-satir';
+      satir.innerHTML = `<input type="file" name="ek_dosya_${dosyaSayaci}" accept=".pdf,image/png,image/jpeg,image/webp,video/mp4,video/quicktime,video/*"> <button type="button" class="dosya-sil-btn">✕</button>`;
+      satir.querySelector('.dosya-sil-btn').addEventListener('click', function() {
+        satir.remove();
+        dosyaSayaci--;
+      });
+      dosyaListesi.appendChild(satir);
+    });
+
+    // Konu Seçimine Göre Başlık Güncelleme
+    konuSecenekleri.forEach(secenek => {
+      secenek.addEventListener('change', function() {
+        mailBasligi.value = this.value;
+      });
+    });
+
+    // Form Gönderme (Netlify Forms)
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      gonderButonu.disabled = true;
+      gonderButonu.innerText = "Yükleniyor ve Gönderiliyor...";
+
+      const formData = new FormData(form);
+
+      fetch("/", {
+        method: "POST",
+        body: formData
+      })
+      .then(response => {
+        sonucMesaji.style.display = "block";
+        if (response.ok) {
+          sonucMesaji.style.backgroundColor = "#d4edda";
+          sonucMesaji.style.color = "#155724";
+          sonucMesaji.innerText = "Mesajınız ve dosyalarınız başarıyla iletildi. Teşekkür ederiz!";
+          form.reset();
+          dosyaListesi.querySelectorAll('.dosya-satir').forEach((s, i) => {
+            if (i > 0) s.remove();
+          });
+          dosyaSayaci = 1;
+        } else {
+          sonucMesaji.style.backgroundColor = "#f8d7da";
+          sonucMesaji.style.color = "#721c24";
+          sonucMesaji.innerText = "Gönderim sırasında bir hata oluştu.";
+        }
+      })
+      .catch(() => {
+        sonucMesaji.style.display = "block";
+        sonucMesaji.style.backgroundColor = "#f8d7da";
+        sonucMesaji.style.color = "#721c24";
+        sonucMesaji.innerText = "Bağlantı hatası oluştu.";
+      })
+      .finally(() => {
+        gonderButonu.disabled = false;
+        gonderButonu.innerText = "Gönder";
+      });
+    });
+  </script>
+
+</body>
+</html>
